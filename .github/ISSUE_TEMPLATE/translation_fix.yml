@@ -1,0 +1,40 @@
+name: 🌍 Translation Fix
+description: Improve a translated README or report a bad translation
+title: "[Translation]: "
+labels: ["translation", "good first issue"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Which language?
+      description: Name + NLLB code if you know it (e.g., "Spanish — spa_Latn")
+      placeholder: "Japanese — jpn_Jpan"
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: File path
+      description: "Path inside `docs/translations/`"
+      placeholder: "docs/translations/japanese.md"
+    validations:
+      required: true
+  - type: textarea
+    id: before
+    attributes:
+      label: Current (incorrect) text
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: after
+    attributes:
+      label: Suggested correction
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why is this better?
+      description: Brief note — wrong word, unnatural phrasing, regional preference, etc.

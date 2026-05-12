@@ -1,0 +1,49 @@
+services:
+  nllb-model:
+    image: pytorch/pytorch:latest
+    container_name: nllb-model
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./nllb-model:/app
+      - nllb-cache:/root/.cache
+    command: tail -f /dev/null
+    networks:
+      - app_net
+
+    # GPU passthrough — requires NVIDIA Container Toolkit on the host.
+    # Comment this block out if running CPU-only.
+    gpus: all
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    image: nllb-api
+    container_name: nllb-translation-service-api
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./api:/app
+    depends_on:
+      - nllb-model
+    env_file:
+      - .env
+    environment:
+      - MODEL_SERVICE=nllb-model
+    command: >
+      uvicorn main:app --host 0.0.0.0 --port 8000
+    networks:
+      - app_net
+    ports:
+      - "18000:8000"
+
+networks:
+  app_net:
+    driver: bridge
+
+volumes:
+  nllb-cache:

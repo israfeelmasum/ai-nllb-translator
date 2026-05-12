@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discussions
+    url: https://github.com/israfeelmasum/ai-nllb-translator/discussions
+    about: Ask a question or share how you're using the project.
+  - name: 📚 NLLB model documentation
+    url: https://huggingface.co/facebook/nllb-200-distilled-600M
+    about: Questions about NLLB-200 itself belong upstream with Meta AI / HuggingFace.

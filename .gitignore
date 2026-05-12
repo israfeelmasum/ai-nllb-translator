@@ -1,0 +1,44 @@
+# --- Secrets / local config ---
+.env.*.local
+*.pem
+*.key
+
+# --- Models (downloaded at runtime, too large for git) ---
+api/lid.176.bin
+nllb-model/*
+!nllb-model/.gitkeep
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtual envs ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- IDE / OS ---
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Docker volumes / caches ---
+.docker/
+nllb-cache/
+config.bat
+node_modules
